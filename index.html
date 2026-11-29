@@ -253,6 +253,7 @@
       <nav class="tabs" role="tablist">
         <button type="button" role="tab" data-tab="library" id="tabLibrary">Assessment library</button>
         <button type="button" role="tab" data-tab="dashboard" id="tabDashboard">Dashboard</button>
+        <button type="button" role="tab" data-tab="leads" id="tabLeads">Leads</button>
       </nav>
       <div class="dash-tools" id="dashTools">
         <div class="updated">Updated<b id="updated">—</b></div>
@@ -269,7 +270,7 @@
     <div class="lib-head">
       <div>
         <h1>Assessment library</h1>
-        <p>Share these links with prospects. Each one opens a public assessment; results go to info@gosynergia.com and show up on the Dashboard tab.</p>
+        <p>Share these links with prospects. Each one opens a public assessment; results go to info@gosynergia.com and show up on the Dashboard and Leads tabs.</p>
       </div>
       <button class="btn primary" id="copyAll" type="button">Copy all links</button>
     </div>
@@ -277,7 +278,7 @@
     <div class="lib-note">This page is private. Prospects never see it; they only get the individual assessment links you share.</div>
   </section>
 
-  <section id="panelDashboard" hidden>
+  <div id="sharedFilters" hidden>
     <section class="filters">
       <div class="pills" id="range">
         <button type="button" data-days="7">7 days</button>
@@ -302,13 +303,15 @@
       <label class="toggle"><input type="checkbox" id="hideTests"> Hide internal / test</label>
     </section>
     <div class="count" id="count"></div>
+  </div>
 
+  <section id="panelDashboard" hidden>
     <section class="kpis">
       <div class="card kpi"><div class="label">Responses</div><div class="value" id="kResp">0</div><div class="note" id="kRespNote"></div></div>
       <div class="card kpi"><div class="label">Hot leads</div><div class="value" id="kHot">0</div><div class="note" id="kHotNote"></div></div>
       <div class="card kpi"><div class="label">Business emails</div><div class="value" id="kBiz">0%</div><div class="note" id="kBizNote"></div></div>
       <div class="card kpi"><div class="label">Average score</div><div class="value" id="kAvg">—</div><div class="note" id="kAvgNote"></div></div>
-      <div class="card kpi"><div class="label">Follow-ups due</div><div class="value" id="kDue">0</div><div class="note">Open leads with a follow-up date today or earlier</div></div>
+      <div class="card kpi" id="kDueCard" style="cursor:pointer" title="Open the Leads tab"><div class="label">Follow-ups due</div><div class="value" id="kDue">0</div><div class="note">Open leads with a follow-up date today or earlier</div></div>
     </section>
 
     <section class="stack">
@@ -326,7 +329,16 @@
 
     <section class="stack">
       <div class="card"><h2>Where respondents are weakest</h2><div class="sub" id="weakSub"></div><div class="bars" id="weakest"></div></div>
+    </section>
 
+    <footer class="note">
+      Private page — not listed on search engines. Data loads from your Google Sheet only after the admin password is checked.
+      All numbers reflect the filters above. Lead status and follow-ups are managed on the Leads tab.
+    </footer>
+  </section>
+
+  <section id="panelLeads" hidden>
+    <section class="stack">
       <div class="card">
         <h2>Pipeline</h2>
         <div class="sub">Click a stage to filter the lead list</div>
@@ -353,7 +365,6 @@
     </section>
 
     <footer class="note">
-      Private page — not listed on search engines. Data loads from your Google Sheet only after the admin password is checked.
       Priority: <b>Hot</b> = business email and score under 60% · <b>Warm</b> = business email, or a low score from a personal email · <b>Nurture</b> = everyone else · <b>Internal / test</b> = Synergia or MHKBI addresses, example.com, or “test” entries.
     </footer>
   </section>
@@ -892,7 +903,7 @@ function renderLibrary() {
     view.addEventListener('click', () => {
       const opt = [...$('fAssess').options].find((o) => o.value.toLowerCase().indexOf(a.match) === 0);
       $('fAssess').value = opt ? opt.value : '';
-      showTab('dashboard');
+      showTab('leads');
       render();
     });
     actions.append(copy, open, view);
@@ -901,6 +912,8 @@ function renderLibrary() {
   });
 }
 
+$('kDueCard').addEventListener('click', () => { $('fStatus').value = 'open'; showTab('leads'); render(); });
+
 $('copyAll').addEventListener('click', async () => {
   const text = LIBRARY.map((a) => a.name + ': ' + SITE + a.path).join('\n');
   const ok = await copyText(text);
@@ -908,24 +921,27 @@ $('copyAll').addEventListener('click', async () => {
 });
 
 // ---------- tabs ----------
+const TABS_UI = { library: ['tabLibrary', 'panelLibrary'], dashboard: ['tabDashboard', 'panelDashboard'], leads: ['tabLeads', 'panelLeads'] };
+function tabFromHash() { const h = location.hash.slice(1); return TABS_UI[h] ? h : 'library'; }
 function showTab(name) {
-  const dash = name === 'dashboard';
-  $('panelLibrary').hidden = dash;
-  $('panelDashboard').hidden = !dash;
-  $('dashTools').hidden = !dash;
-  $('tabLibrary').classList.toggle('on', !dash);
-  $('tabDashboard').classList.toggle('on', dash);
-  $('tabLibrary').setAttribute('aria-selected', String(!dash));
-  $('tabDashboard').setAttribute('aria-selected', String(dash));
-  const hash = dash ? '#dashboard' : '#library';
-  if (location.hash !== hash) history.replaceState(null, '', hash);
+  if (!TABS_UI[name]) name = 'library';
+  Object.keys(TABS_UI).forEach((k) => {
+    const on = k === name;
+    $(TABS_UI[k][0]).classList.toggle('on', on);
+    $(TABS_UI[k][0]).setAttribute('aria-selected', String(on));
+    $(TABS_UI[k][1]).hidden = !on;
+  });
+  const data = name !== 'library';
+  $('sharedFilters').hidden = !data;
+  $('dashTools').hidden = !data;
+  if (location.hash !== '#' + name) history.replaceState(null, '', '#' + name);
   window.scrollTo(0, 0);
 }
 document.querySelector('.tabs').addEventListener('click', (e) => {
   const b = e.target.closest('button[data-tab]');
   if (b) showTab(b.dataset.tab);
 });
-window.addEventListener('hashchange', () => showTab(location.hash === '#dashboard' ? 'dashboard' : 'library'));
+window.addEventListener('hashchange', () => showTab(tabFromHash()));
 
 // ---------- load / sign in ----------
 function applyData(data) {
@@ -958,7 +974,7 @@ async function signIn(pw, quiet) {
     saveSession(pw);
     $('login').hidden = true;
     $('app').hidden = false;
-    showTab(location.hash === '#dashboard' ? 'dashboard' : 'library');
+    showTab(tabFromHash());
     applyData(data);
   } catch (err) {
     state.password = '';
