@@ -241,7 +241,7 @@
     <span class="tagline">Assessments · Admin</span>
     <p>Private admin area. Enter the password to open the assessment library and dashboard.</p>
     <input id="pw" type="password" name="password" placeholder="Password" autocomplete="current-password" required>
-    <button class="btn primary" id="signin" type="submit">Sign in</button>
+    <button class="btn primary" id="signin" type="submit">Sign In</button>
     <div class="error" id="loginError"></div>
   </form>
 </div>
@@ -251,7 +251,7 @@
     <div class="top-inner">
       <div class="brand"><span class="logo"><svg class="mark" viewBox="0 0 26 22" aria-hidden="true"><rect x="0" y="12" width="4" height="10" rx="1" fill="#1f5fa8"/><rect x="5.5" y="9" width="4" height="13" rx="1" fill="#0a8ca8"/><rect x="11" y="6" width="4" height="16" rx="1" fill="#4f9a3a"/><rect x="16.5" y="3" width="4" height="19" rx="1" fill="#e8961e"/><rect x="22" y="0" width="4" height="22" rx="1" fill="#7c8696"/></svg>SYNERGIA</span><span class="tagline">Assessments · Admin</span></div>
       <nav class="tabs" role="tablist">
-        <button type="button" role="tab" data-tab="library" id="tabLibrary">Assessment library</button>
+        <button type="button" role="tab" data-tab="library" id="tabLibrary">Assessment Library</button>
         <button type="button" role="tab" data-tab="dashboard" id="tabDashboard">Dashboard</button>
         <button type="button" role="tab" data-tab="leads" id="tabLeads">Leads</button>
       </nav>
@@ -261,7 +261,7 @@
         <button class="btn" id="exportCsv" type="button">Export CSV</button>
         <button class="btn" id="openSheet" type="button">Open Google Sheet</button>
       </div>
-      <button class="btn" id="signout" type="button">Sign out</button>
+      <button class="btn" id="signout" type="button">Sign Out</button>
     </div>
   </header>
 
@@ -269,10 +269,10 @@
   <section id="panelLibrary">
     <div class="lib-head">
       <div>
-        <h1>Assessment library</h1>
+        <h1>Assessment Library</h1>
         <p>Share these links with prospects. Each one opens a public assessment; results go to info@gosynergia.com and show up on the Dashboard and Leads tabs.</p>
       </div>
-      <button class="btn primary" id="copyAll" type="button">Copy all links</button>
+      <button class="btn primary" id="copyAll" type="button">Copy All Links</button>
     </div>
     <div class="lib-grid" id="library"></div>
     <div class="lib-note">This page is private. Prospects never see it; they only get the individual assessment links you share.</div>
@@ -281,26 +281,26 @@
   <div id="sharedFilters" hidden>
     <section class="filters">
       <div class="pills" id="range">
-        <button type="button" data-days="7">7 days</button>
-        <button type="button" data-days="30">30 days</button>
-        <button type="button" data-days="90">90 days</button>
-        <button type="button" data-days="0" class="on">All time</button>
+        <button type="button" data-days="7">7 Days</button>
+        <button type="button" data-days="30">30 Days</button>
+        <button type="button" data-days="90">90 Days</button>
+        <button type="button" data-days="0" class="on">All Time</button>
       </div>
-      <select id="fAssess" aria-label="Assessment"><option value="">All assessments</option></select>
+      <select id="fAssess" aria-label="Assessment"><option value="">All Assessments</option></select>
     </section>
     <section class="filters">
       <select id="fPriority" aria-label="Priority">
-        <option value="">All priorities</option>
-        <option>Hot</option><option>Warm</option><option>Nurture</option><option value="Test">Internal / test</option>
+        <option value="">All Priorities</option>
+        <option>Hot</option><option>Warm</option><option>Nurture</option><option value="Test">Internal / Test</option>
       </select>
       <select id="fStatus" aria-label="Status">
-        <option value="">All statuses</option>
-        <option value="open">Open (not closed)</option>
-        <option>New</option><option>Contacted</option><option>Meeting booked</option><option>Proposal sent</option>
-        <option>Won</option><option>Lost</option><option>Not a fit</option>
+        <option value="">All Statuses</option>
+        <option value="open">Open (Not Closed)</option>
+        <option>New</option><option>Contacted</option><option value="Meeting booked">Meeting Booked</option><option value="Proposal sent">Proposal Sent</option>
+        <option>Won</option><option>Lost</option><option value="Not a fit">Not a Fit</option>
       </select>
       <input id="q" type="search" placeholder="Search company, email, industry…">
-      <label class="toggle"><input type="checkbox" id="hideTests"> Hide internal / test</label>
+      <label class="toggle"><input type="checkbox" id="hideTests"> Hide Internal / Test</label>
     </section>
     <div class="count" id="count"></div>
   </div>
@@ -308,27 +308,27 @@
   <section id="panelDashboard" hidden>
     <section class="kpis">
       <div class="card kpi"><div class="label">Responses</div><div class="value" id="kResp">0</div><div class="note" id="kRespNote"></div></div>
-      <div class="card kpi"><div class="label">Hot leads</div><div class="value" id="kHot">0</div><div class="note" id="kHotNote"></div></div>
-      <div class="card kpi"><div class="label">Business emails</div><div class="value" id="kBiz">0%</div><div class="note" id="kBizNote"></div></div>
-      <div class="card kpi"><div class="label">Average score</div><div class="value" id="kAvg">—</div><div class="note" id="kAvgNote"></div></div>
-      <div class="card kpi" id="kDueCard" style="cursor:pointer" title="Open the Leads tab"><div class="label">Follow-ups due</div><div class="value" id="kDue">0</div><div class="note">Open leads with a follow-up date today or earlier</div></div>
+      <div class="card kpi"><div class="label">Hot Leads</div><div class="value" id="kHot">0</div><div class="note" id="kHotNote"></div></div>
+      <div class="card kpi"><div class="label">Business Emails</div><div class="value" id="kBiz">0%</div><div class="note" id="kBizNote"></div></div>
+      <div class="card kpi"><div class="label">Average Score</div><div class="value" id="kAvg">—</div><div class="note" id="kAvgNote"></div></div>
+      <div class="card kpi" id="kDueCard" style="cursor:pointer" title="Open the Leads tab"><div class="label">Follow-Ups Due</div><div class="value" id="kDue">0</div><div class="note">Open leads with a follow-up date today or earlier</div></div>
     </section>
 
     <section class="stack">
       <div class="card chart">
-        <h2>Responses per week</h2>
+        <h2>Responses per Week</h2>
         <div class="sub" id="weekSub"></div>
         <svg id="weekChart" role="img" aria-label="Responses per week"></svg>
       </div>
     </section>
 
     <section class="grid2">
-      <div class="card"><h2>By assessment</h2><div class="sub">Responses · average score</div><div class="bars" id="byAssess"></div></div>
-      <div class="card"><h2>Readiness bands</h2><div class="sub">How many respondents landed in each band</div><div class="bars" id="bands"></div></div>
+      <div class="card"><h2>By Assessment</h2><div class="sub">Responses · average score</div><div class="bars" id="byAssess"></div></div>
+      <div class="card"><h2>Readiness Bands</h2><div class="sub">How many respondents landed in each band</div><div class="bars" id="bands"></div></div>
     </section>
 
     <section class="stack">
-      <div class="card"><h2>Where respondents are weakest</h2><div class="sub" id="weakSub"></div><div class="bars" id="weakest"></div></div>
+      <div class="card"><h2>Where Respondents Are Weakest</h2><div class="sub" id="weakSub"></div><div class="bars" id="weakest"></div></div>
     </section>
 
     <footer class="note">
@@ -356,7 +356,7 @@
             <thead><tr>
               <th class="sortable" id="sortDate">Submitted ↓</th>
               <th>Lead</th><th>Assessment</th><th class="sortable" id="sortScore">Score</th>
-              <th>Weakest area</th><th>Priority</th><th>Status</th><th>Follow-up</th>
+              <th>Weakest Area</th><th>Priority</th><th>Status</th><th>Follow-Up</th>
             </tr></thead>
             <tbody id="rows"></tbody>
           </table>
@@ -365,7 +365,7 @@
     </section>
 
     <footer class="note">
-      Priority: <b>Hot</b> = business email and score under 60% · <b>Warm</b> = business email, or a low score from a personal email · <b>Nurture</b> = everyone else · <b>Internal / test</b> = Synergia or MHKBI addresses, example.com, or “test” entries.
+      Priority: <b>Hot</b> = business email and score under 60% · <b>Warm</b> = business email, or a low score from a personal email · <b>Nurture</b> = everyone else · <b>Internal / Test</b> = Synergia or MHKBI addresses, example.com, or “test” entries.
     </footer>
   </section>
   </main>
@@ -382,6 +382,8 @@ const GRI_LABEL = 'Growth Readiness Index';
 const GRI_PILLARS = ['Executive Readiness', 'Financial Maturity', 'Customer Experience', 'Revenue Enablement', 'Data Maturity'];
 const STATUSES = ['New', 'Contacted', 'Meeting booked', 'Proposal sent', 'Won', 'Lost', 'Not a fit'];
 const CLOSED = ['Won', 'Lost', 'Not a fit'];
+const STATUS_LABEL = { 'Meeting booked': 'Meeting Booked', 'Proposal sent': 'Proposal Sent', 'Not a fit': 'Not a Fit' };
+const statusLabel = (s) => STATUS_LABEL[s] || s;
 const BAND_ORDER = ['ad hoc or reactive', 'foundational', 'developing', 'defined', 'scaling', 'managed', 'optimized'];
 const FREE_MAIL = /@(gmail|googlemail|yahoo|ymail|hotmail|outlook|live|msn|aol|icloud|me|mac|proton|protonmail|pm|gmx|mail|yandex|zoho|comcast|att|verizon|sbcglobal)\./i;
 const INTERNAL = /@(gosynergia\.com|mhkbi\.com|example\.(com|org))$|^(synergiapartners1|mhkinsights)@gmail\.com$/i;
@@ -685,7 +687,7 @@ function renderWeakest(list) {
 
 function renderStages(list) {
   const open = list.filter((l) => !CLOSED.includes(l.status)).length;
-  const defs = [['', 'All', list.length], ['open', 'Open', open]].concat(STATUSES.map((s) => [s, s, list.filter((l) => l.status === s).length]));
+  const defs = [['', 'All', list.length], ['open', 'Open', open]].concat(STATUSES.map((s) => [s, statusLabel(s), list.filter((l) => l.status === s).length]));
   const current = $('fStatus').value;
   const make = (d) => {
     const b = el('button', 'stage' + (current === d[0] ? ' on' : ''));
@@ -737,12 +739,12 @@ function renderRows(list) {
     const wk = el('td', 'weak', l.weakest ? shortCap(l.weakest) : '—');
     if (l.weakest) wk.title = l.weakest;
     tr.appendChild(wk);
-    const pr = el('td'); pr.appendChild(el('span', 'badge p-' + l.priority, l.priority === 'Test' ? 'Internal / test' : l.priority)); tr.appendChild(pr);
+    const pr = el('td'); pr.appendChild(el('span', 'badge p-' + l.priority, l.priority === 'Test' ? 'Internal / Test' : l.priority)); tr.appendChild(pr);
 
     const stTd = el('td');
     const sel = el('select');
     sel.setAttribute('aria-label', 'Status');
-    STATUSES.forEach((s) => { const o = el('option', null, s); o.value = s; sel.appendChild(o); });
+    STATUSES.forEach((s) => { const o = el('option', null, statusLabel(s)); o.value = s; sel.appendChild(o); });
     sel.value = l.status;
     sel.addEventListener('change', () => save(l, { status: sel.value }, stTd, () => { sel.value = l.status; }));
     stTd.appendChild(sel);
@@ -814,7 +816,7 @@ function toast(msg, isErr) {
 // ---------- CSV ----------
 function exportCsv() {
   const list = filtered(false);
-  const cols = ['Submitted', 'Company', 'Email', 'Role', 'Industry', 'Size', 'Assessment', 'Score %', 'Score', 'Band', 'Weakest area', 'Priority', 'Status', 'Follow-up'];
+  const cols = ['Submitted', 'Company', 'Email', 'Role', 'Industry', 'Size', 'Assessment', 'Score %', 'Score', 'Band', 'Weakest Area', 'Priority', 'Status', 'Follow-Up'];
   const safe = (v) => {
     let s = String(v == null ? '' : v);
     if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
@@ -823,7 +825,7 @@ function exportCsv() {
   const lines = [cols.map(safe).join(',')].concat(list.map((l) => [
     l.ts != null ? new Date(l.ts).toISOString().slice(0, 10) : l.dateText, l.company, l.email, l.role, l.industry, l.size,
     l.assessment, l.scorePct == null ? '' : l.scorePct, l.scoreText, l.band, l.weakest,
-    l.priority === 'Test' ? 'Internal / test' : l.priority, l.status, l.followUp
+    l.priority === 'Test' ? 'Internal / Test' : l.priority, statusLabel(l.status), l.followUp
   ].map(safe).join(',')));
   const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
   const a = document.createElement('a');
@@ -889,16 +891,16 @@ function renderLibrary() {
     card.appendChild(stats);
 
     const actions = el('div', 'actions');
-    const copy = el('button', 'btn primary', 'Copy link');
+    const copy = el('button', 'btn primary', 'Copy Link');
     copy.type = 'button';
     copy.addEventListener('click', async () => {
       const ok = await copyText(url);
       toast(ok ? 'Link copied: ' + url : 'Could not copy. Press and hold the link to copy it.', !ok);
-      if (ok) { copy.textContent = 'Copied ✓'; setTimeout(() => { copy.textContent = 'Copy link'; }, 1500); }
+      if (ok) { copy.textContent = 'Copied ✓'; setTimeout(() => { copy.textContent = 'Copy Link'; }, 1500); }
     });
     const open = el('a', 'btn', 'Open');
     open.href = url; open.target = '_blank'; open.rel = 'noopener';
-    const view = el('button', 'btn', 'View responses');
+    const view = el('button', 'btn', 'View Responses');
     view.type = 'button';
     view.addEventListener('click', () => {
       const opt = [...$('fAssess').options].find((o) => o.value.toLowerCase().indexOf(a.match) === 0);
@@ -954,7 +956,7 @@ function applyData(data) {
   const current = sel.value;
   const names = [...new Set(state.leads.map((l) => l.assessment))].sort();
   sel.replaceChildren();
-  const all = el('option', null, 'All assessments'); all.value = ''; sel.appendChild(all);
+  const all = el('option', null, 'All Assessments'); all.value = ''; sel.appendChild(all);
   names.forEach((n) => { const o = el('option', null, n); o.value = n; sel.appendChild(o); });
   if (names.includes(current)) sel.value = current;
 
@@ -981,7 +983,7 @@ async function signIn(pw, quiet) {
     clearSession();
     if (!quiet) $('loginError').textContent = err.message;
   } finally {
-    btn.disabled = false; btn.textContent = 'Sign in';
+    btn.disabled = false; btn.textContent = 'Sign In';
   }
 }
 
